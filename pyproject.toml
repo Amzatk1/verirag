@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verirag"
+version = "0.1.0"
+description = "Reducing Hallucinations in LLMs via Verifiable Retrieval"
+authors = [
+    { name = "University Student", email = "student@example.com" }
+]
+dependencies = [
+    "sentence-transformers",
+    "transformers",
+    "torch",
+    "faiss-cpu",
+    "pypdf",
+    "pyyaml",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "streamlit",
+    "tqdm",
+    "openai",
+    "python-dotenv",
+    "pydantic"
+]
+requires-python = ">=3.10"
+
+[project.scripts]
+verirag-build = "src.cli:build_corpus"
+verirag-ask = "src.cli:ask_query"
+verirag-eval = "src.cli:run_eval"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,51 @@
+# Default Configuration for VeriRAG
+
+# Seeding
+seed: 42
+
+# Data Paths
+raw_data_dir: "data/raw"
+processed_data_dir: "data/processed"
+queries_file: "data/queries.json"
+
+# Pipeline Settings
+pipeline:
+  use_verification: true
+  use_repair: true
+
+# Chunking Settings
+chunking:
+  chunk_size: 500
+  chunk_overlap: 50
+  method: "character" # character or word
+
+# Retrieval Settings
+retrieval:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  faiss_index_type: "FlatL2"
+  top_k: 5
+
+# Generation Settings
+generation:
+  model_type: "local" # local or openai
+  model_name: "gpt-3.5-turbo" # for openai
+  local_model_name: "EleutherAI/gpt-neo-125M" # Tiny model for CPU speed
+  temperature: 0.1
+  max_tokens: 512
+  max_new_tokens: 160
+  do_sample: false
+
+# Verification Settings
+verification:
+  nli_model: "cross-encoder/nli-distilroberta-base"
+  entailment_threshold: 0.7
+  partial_threshold: 0.3
+  alignment_top_k: 3
+  max_claims: 12
+  max_chars_per_claim: 220
+  min_chars_per_claim: 12
+
+# Evaluation Settings
+evaluation:
+  metrics: ["ucr", "src", "latency"]
+  output_dir: "reports"

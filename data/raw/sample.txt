@@ -1,0 +1,10 @@
+VeriRAG (Verifiable Retrieval-Augmented Generation) is a system designed to reduce hallucinations in large language models.
+It works by splitting generated answers into atomic claims and verifying each claim against retrieved evidence chunks.
+The verification process uses Natural Language Inference (NLI) to determine if a claim is supported, partial, or unsupported by the evidence.
+If a claim is unsupported, the system can optionally repair the answer by removing the hallucinated part.
+This project is part of a Staffordshire University Top-Up Computer Science final year project.
+The core components include a document loader, a text chunker, a FAISS vector index, a retriever, an LLM generator, a claim extractor, and an NLI verifier.
+Evaluation is performed using metrics like Unsupported Claim Rate (UCR) and Supported Claim Rate (SRC).
+A Streamlit app provides an interactive interface to explore the pipeline.
+All code is written in Python and uses open-source libraries like sentence-transformers, FAISS, and HuggingFace Transformers.
+The system is designed to be reproducible and well-documented for academic purposes.

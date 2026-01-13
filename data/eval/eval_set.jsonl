@@ -1,0 +1,2 @@
+{"id":"q1","query":"According to the document, what causes hallucinations?","gold_citations":["verirag_test_document_2","verirag_test_document_5"]}
+{"id":"q2","query":"What does the document say about open-ended generation tasks?","gold_citations":["verirag_test_document_2"]}

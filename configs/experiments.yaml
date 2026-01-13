@@ -1,0 +1,17 @@
+experiment_1:
+  description: "Baseline with default settings"
+  overrides:
+    chunking:
+      chunk_size: 200
+      chunk_overlap: 50
+    retrieval:
+      top_k: 3
+
+experiment_2:
+  description: "Larger chunks, more context"
+  overrides:
+    chunking:
+      chunk_size: 500
+      chunk_overlap: 100
+    retrieval:
+      top_k: 5

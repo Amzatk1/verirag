@@ -1,0 +1,57 @@
+Title
+
+Limitations, Hallucinations, and Evaluation Challenges of Large Language Models
+
+⸻
+
+1. Overview of Large Language Models
+
+Large Language Models (LLMs) are neural network–based systems trained on large-scale text corpora to predict the next token in a sequence. Common architectures include transformer-based models such as GPT-style autoregressive models and encoder-decoder models. These models demonstrate strong performance across natural language processing tasks, including summarisation, question answering, and code generation.
+
+⸻
+
+2. Hallucinations in Large Language Models
+
+Hallucinations refer to instances where a language model generates content that is factually incorrect, unverifiable, or not grounded in its training data or provided context. Hallucinations often occur when a model is prompted to answer questions beyond the scope of available evidence.
+
+Several studies indicate that hallucinations are more frequent in open-ended generation tasks compared to extractive tasks. This behaviour arises because LLMs are optimised to produce fluent text rather than to verify factual accuracy.
+
+⸻
+
+3. Causes of Hallucinations
+
+One cause of hallucinations is exposure bias during training, where models learn to prioritise plausible continuation over factual correctness. Another cause is the lack of explicit grounding mechanisms, meaning the model does not have access to external sources during inference.
+
+Prompt ambiguity has also been shown to increase hallucination rates, as models attempt to infer missing information rather than respond with uncertainty.
+
+⸻
+
+4. Retrieval-Augmented Generation
+
+Retrieval-Augmented Generation (RAG) combines information retrieval with language generation by supplying the model with relevant external documents at inference time. This approach has been shown to reduce hallucination rates by grounding generation in retrieved evidence.
+
+However, RAG systems may still generate unsupported claims if retrieved documents are irrelevant, incomplete, or poorly aligned with the generated response.
+
+⸻
+
+5. Evaluation Challenges
+
+Evaluating hallucinations is challenging because correctness is context-dependent. Automatic metrics such as BLEU and ROUGE measure lexical overlap but do not directly assess factual correctness.
+
+Human evaluation remains the most reliable method for detecting hallucinations, but it is costly and time-consuming. As a result, there is growing interest in automated verification techniques, including natural language inference models that assess whether generated claims are supported by evidence.
+
+⸻
+
+6. Claim Verification Approaches
+
+Claim-level verification involves decomposing generated responses into atomic factual statements and verifying each statement against retrieved evidence. Natural Language Inference (NLI) models are commonly used to classify whether a claim is entailed, contradicted, or unsupported by a given passage.
+
+This approach enables fine-grained analysis of hallucinations and provides greater transparency into model behaviour.
+
+⸻
+
+7. Limitations of Verification Systems
+
+Verification systems are limited by the quality of retrieved evidence and the accuracy of the NLI model. Errors may occur when evidence is partially relevant or when claims require multi-hop reasoning across documents.
+
+Despite these limitations, claim-level verification represents a promising direction for improving the reliability and trustworthiness of large language models.

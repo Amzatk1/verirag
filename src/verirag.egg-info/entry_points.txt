@@ -1,0 +1,4 @@
+[console_scripts]
+verirag-ask = src.cli:ask_query
+verirag-build = src.cli:build_corpus
+verirag-eval = src.cli:run_eval
